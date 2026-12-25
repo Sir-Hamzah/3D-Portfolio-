@@ -789,3 +789,88 @@ html, body {
     }
 
 }
+
+#projectWord { scroll-margin-top: 80px; }
+
+@media (max-width: 1024px) {
+  .hero-content { margin-bottom: 0; }
+  .orbit { pointer-events: none; }
+  .satellite { pointer-events: auto; min-width: 34px; }
+  .satellite a::after { content: ""; position: absolute; inset: -5px; }
+  .satellite:is(:hover, :focus-within) { animation-play-state: paused; }
+  .planet { font-size: clamp(18px, 5vw, 24px); }
+  .project-container {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    gap: 20px;
+    padding: 32px 5% 64px;
+  }
+  .project-card {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+  .card-header { font-size: 12px; }
+  .project-image { display: block; aspect-ratio: 16 / 9; }
+  .project-info h2 { font-size: 20px; }
+  .project-info p { display: block; font-size: 14px; }
+  .project-tags { display: flex; gap: 6px; }
+  .project-tags span { font-size: 12px; padding: 4px 8px; }
+  .project-links { margin-top: auto; }
+  .project-links a { min-height: 44px; font-size: 14px; }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    gap: 5vw;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+    background: linear-gradient(#080810, #080810e6, transparent);
+  }
+  .navbar > a { font-size: 14px; padding: 14px 0; }
+  .hero {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding: max(84px, 11svh) 6vw 36svh;
+  }
+  .hero-content h1 { font-size: clamp(36px, 10vw, 56px); }
+  .hero-content h4 { max-width: 38ch; line-height: 1.55; margin: 12px 0; }
+  .about { padding: 80px 6vw 40px; gap: 20px; min-height: 100svh; }
+  .about h1 { font-size: clamp(36px, 10vw, 54px); }
+  .about p { max-width: 44ch; }
+  .orbit-container { width: min(88vw, 420px); }
+  #projectWord { font-size: clamp(24px, 6vw, 34px); }
+}
+
+@media (max-width: 620px) {
+  .project-container { grid-template-columns: minmax(0, 400px); }
+}
+
+/* Space for the models in ResponsiveScene.js */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 0;
+  }
+  .hero::after {
+    content: "";
+    flex: none;
+    height: clamp(250px, 43svh, 480px);
+    width: 100%;
+  }
+  .orbit-container {
+    align-self: flex-end;
+    width: min(51vw, 340px);
+    margin-right: 1vw;
+  }
+  .planet { width: 29%; font-size: clamp(13px, 3.7vw, 23px); }
+  .satellite { min-width: 28px; }
+  .satellite a::after { inset: -8px; }
+}
+@media (min-width: 769px) {
+  .about-content { width: 39%; }
+  .orbit-container { width: min(35vw, 1000px); }
+  .planet { font-size: min(2.35vw, 70px); }
+}

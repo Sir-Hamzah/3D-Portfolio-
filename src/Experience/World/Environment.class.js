@@ -18,10 +18,10 @@ export default class environment
     setLights()
     {
         
-        this.ambientLight = new THREE.AmbientLight(0xffffff, 2.4)
+        this.ambientLight = new THREE.AmbientLight(0xffffff, 0)
         this.scene.add(this.ambientLight)
 
-        this.directionalLight = new THREE.DirectionalLight(0xffffff, 1.8)
+        this.directionalLight = new THREE.DirectionalLight(0xffffff, 0.8)
         this.directionalLight.castShadow = true
         this.directionalLight.shadow.mapSize.set(1024, 1024)
         this.directionalLight.shadow.camera.far = 15

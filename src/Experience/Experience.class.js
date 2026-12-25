@@ -7,7 +7,7 @@ import sources from '../sources.js';
 import ResourceLoader from './Utils/ResourceLoader.class.js';
 import World from './World/World.class.js';
 import Animations from './Animations/Animations.js';
-
+import  resizeModels  from '../Experience/ResponsiveModels/responsiveModesl.js'
 
 let instance = null; 
 export default class Experience
@@ -51,7 +51,7 @@ export default class Experience
     {
         this.camera.resize()
         this.renderer.resize()
-
+        resizeModels(this.world.desktop?.model, this.world.astronaut?.model)
     }
 
     update()

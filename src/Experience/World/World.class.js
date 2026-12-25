@@ -2,6 +2,7 @@
 import Experience from "../Experience.class";
 import Environment from "./Environment.class";
 import Desktop from'./Desktop.class'
+import Astronaut from "./Astronaut.class.js";
 export default class World
 {
     constructor()
@@ -13,7 +14,10 @@ export default class World
         this.resourceLoader.on('ready', ()=>
         {
             this.desktop = new Desktop()
+            this.astronaut = new Astronaut()
             this.environment = new Environment()
+
+            this.experience.resizeMethod()
         })
 
     }
@@ -21,9 +25,12 @@ export default class World
 
     update()
     {
-        if(this.desktop)
+        if(this.desktop ){
             this.desktop.update()
-            
+        }
+         if(this.astronaut){
+            this.astronaut.update()
+        }
         
     }
 }

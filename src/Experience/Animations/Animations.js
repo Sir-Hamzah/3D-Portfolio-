@@ -1,7 +1,3 @@
-
-import *as THREE from 'three'
-import Experience from '../Experience.class';
-
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger)
@@ -10,9 +6,9 @@ export default class Animations {
 
     constructor()
     {
-        this.experience = new Experience()
+        // this.experience = new Experience()
 
-        this.camera = this.experience.camera.instance
+        // this.camera = this.experience.camera.instance
         this.projectcardScrollAnimation()
         this.heroContentAnimation()
         this.desktopMovement(this.camera)
@@ -119,30 +115,121 @@ heroContentAnimation()
 }
 
 
-desktopMovement(camera)
+//desktop animation
+
+desktopMovement(model)
 {
+    if (!model) return
 
-    gsap.timeline(
-        {
-            scrollTrigger:
-            {
-                start: 154,
-                end:600,
-                scrub: 2,
-                duration: 2,
-                ease: 'none'
-            }
+    let x, z, rotation
+
+    if (window.innerWidth <= 768)
+    {
+        x = 30
+        z = -8
+        rotation = -1.5
+    }
+    else if (window.innerWidth <= 1024)
+    {
+        x = 40
+        z = -10
+        rotation = -2
+    }
+    else
+    {
+        x = 70
+        z = -13
+        rotation = -2.4
+    }
+
+    gsap.timeline({
+        scrollTrigger: {
+            trigger: '#hero',
+            start: 'top -30%',
+            end: 'bottom 20%',
+            scrub: 3
         }
-    ).to(camera.position, {z: 13, x: -50})
-    .to(camera.rotation, {y:2.4,
+    })
+
+    .to(model.position, {
+        x: x,
+        z: z,
         ease: 'none'
+    })
 
+    .to(model.rotation, {
+        y: rotation,
+        ease: 'none'
     }, '<')
-    
-}
-
 }
 
 
 
 
+
+// astrunaut animation .. 
+
+astronautAnimation(astronaut)
+{
+    console.log(astronaut, 'xx')
+  let x,y,z; 
+        if(window.innerWidth <= 768)
+        {
+            x = -6
+            y = -7
+            z=1
+        }
+        else if(window.innerWidth <= 1024)
+        {
+            x = -5
+            y =-6 
+            z=2
+
+        }else{
+            x = -5
+            y = -7 
+            z=-2
+        }
+     ScrollTrigger.create({
+                x: -8 , 
+                y: -19,
+                z:-2,
+                duration: 1,
+                ease:'power2.out',
+                
+                    trigger: "#about",
+                    start: 'top 75%',
+                    endTrigger: '.project-container',
+                    end: 'top 80%',
+                    onEnter: ()=> gsap.to(astronaut.position, {x , y , z,
+                         duration: 1 ,
+                          overwrite: true ,
+                           ease:'power3.out'})
+                           ,
+                    onLeave: ()=> gsap.to(astronaut.position , 
+                        {
+                        x: 50 , y:24 , z: -2, 
+                        duration: 1 , 
+                        overwrite: true,
+                         ease: 'power2.inOut'}),
+                    onEnterBack: ()=> gsap.to(astronaut.position,
+                         {x, y  , z, 
+                        duration: 1 , 
+                        overwrite: true ,
+                        ease:'power3.out'}),
+                    onLeaveBack: ()=> gsap.to(astronaut.position , 
+                        {
+                        x: -50,y: -24 ,
+                         duration: 1 , 
+                         overwrite: true ,
+                         ease: 'power2.inOut'
+                        } ),
+
+                   
+                
+            }
+        )}
+
+
+
+        }// end of the class

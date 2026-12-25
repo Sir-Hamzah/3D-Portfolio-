@@ -1,22 +1,22 @@
 import * as THREE from 'three'; 
 
 import Experience from '../Experience.class';
+
 export default class desktopModel{
 
     constructor()
     {
         this.experience = new Experience(); 
-
         this.scene = this.experience.scene
         this.resourceLoader = this.experience.resourceLoader
         this.resource = this.resourceLoader.items.desktopModel
         this.time = this.experience.time
-        this.sizes = this.experience.sizes; 
 
 
         this.setModel(this.time , 'time')
         this.setAnimation()
-        this.experience.allAnimations.geomatriesAnimations(this.model, this.sizes)
+        this.experience.allAnimations.geomatriesAnimations(this.model);
+        this.experience.allAnimations.desktopMovement(this.resource.scene)
         
     }
 
@@ -24,7 +24,8 @@ export default class desktopModel{
     setModel()
     {
         this.model = this.resource.scene
-        this.model.scale.set(5.02, 4.52, 5.02)
+
+        this.model.scale.set(5,4.52,5)
         this.scene.add(this.model)
 
         this.model.traverse((child)=>{

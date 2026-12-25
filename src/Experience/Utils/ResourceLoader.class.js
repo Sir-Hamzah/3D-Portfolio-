@@ -43,7 +43,7 @@ export default class ResourceLoader extends EventEmitter
                         },
                         undefined,
                         error=>{
-                            console.error('faild to load the GLTF file');
+                            console.error('faild to load the GLTF file', source);
                         this.trigger('error', [source , error])
                         }
                     )
