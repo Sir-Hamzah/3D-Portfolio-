@@ -2,6 +2,9 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger)
 
+ScrollTrigger.config({
+            ignoreMobileResize:true
+        })
 export default class Animations {
 
     constructor()
@@ -147,8 +150,11 @@ desktopMovement(model)
             trigger: '#hero',
             start: 'top -30%',
             end: 'bottom 20%',
-            scrub: 3
+            scrub: 1.5,
+            
         }
+
+        
     })
 
     .to(model.position, {
@@ -175,15 +181,15 @@ astronautAnimation(astronaut)
   let x,y,z; 
         if(window.innerWidth <= 768)
         {
-            x = -6
-            y = -7
-            z=1
+            x = -7
+            y = -9
+            z=-2
         }
         else if(window.innerWidth <= 1024)
         {
             x = -5
             y =-6 
-            z=2
+            z=1
 
         }else{
             x = -5
@@ -194,7 +200,7 @@ astronautAnimation(astronaut)
                 x: -8 , 
                 y: -19,
                 z:-2,
-                duration: 1,
+                duration: 2,
                 ease:'power2.out',
                 
                     trigger: "#about",
@@ -203,25 +209,25 @@ astronautAnimation(astronaut)
                     end: 'top 80%',
                     onEnter: ()=> gsap.to(astronaut.position, {x , y , z,
                          duration: 1 ,
-                          overwrite: true ,
+                          overwrite: 'auto' ,
                            ease:'power3.out'})
                            ,
                     onLeave: ()=> gsap.to(astronaut.position , 
                         {
                         x: 50 , y:24 , z: -2, 
                         duration: 1 , 
-                        overwrite: true,
+                        overwrite: 'auto',
                          ease: 'power2.inOut'}),
                     onEnterBack: ()=> gsap.to(astronaut.position,
                          {x, y  , z, 
                         duration: 1 , 
-                        overwrite: true ,
+                        overwrite: 'auto' ,
                         ease:'power3.out'}),
                     onLeaveBack: ()=> gsap.to(astronaut.position , 
                         {
                         x: -50,y: -24 ,
                          duration: 1 , 
-                         overwrite: true ,
+                         overwrite: 'auto' ,
                          ease: 'power2.inOut'
                         } ),
 

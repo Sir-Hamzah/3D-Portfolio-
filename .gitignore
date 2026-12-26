@@ -158,3 +158,5 @@ out/
 grads/
 logs/
 data/
+.vercel
+.env*

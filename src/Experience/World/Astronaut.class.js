@@ -30,6 +30,18 @@ export default class Astronaut
     setModel()
     {
         this.model = this.resource.scene
+        if(window.innerWidth<=768)
+        {
+            this.model?.position.set(-4,-12,-8);
+        }
+        else if(window.innerWidth<= 1024)
+        {
+                        this.model?.position.set(-11,-25,-8);
+
+        }else {
+                                    this.model?.position.set(-11,-25,-8);
+
+        }
         this.scene.add(this.model)
     }
 
