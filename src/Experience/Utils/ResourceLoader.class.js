@@ -1,9 +1,12 @@
 
 
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import EventEmitter from './EventEmitter.class';
 
+const dracoLoader = new DRACOLoader()
+dracoLoader.setDecoderPath('/draco/')
 export default class ResourceLoader extends EventEmitter
 {
     constructor (sources)
@@ -26,6 +29,7 @@ export default class ResourceLoader extends EventEmitter
     {
         this.loaders = {}
         this.loaders.gltfLoader = new GLTFLoader();
+       this.loaders.gltfLoader.setDRACOLoader(dracoLoader)
         this.loaders.textureLoader = new THREE.TextureLoader(); 
         this.loaders.cubeTextureLoader = new THREE.CubeTextureLoader()
     }

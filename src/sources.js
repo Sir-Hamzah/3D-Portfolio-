@@ -2,12 +2,12 @@ export default[
     {
         name:'desktopModel',
         type:'gltfModel',
-        path:'assets/models/Workstation_Pulse.glb'
+        path:'assets/models/Workstation_Pulse-draco.glb'
     },
       {
         name:'astronaut',
         type:'gltfModel',
-        path:'assets/models/astronaut.glb'
+        path:'assets/models/astronaut-draco.glb'
     },
 
     
